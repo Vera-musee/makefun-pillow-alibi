@@ -6,6 +6,10 @@
 
 I held your head exactly as hired, so blame the snooze button you pressed nine times like it owed you money.
 
-Run: `OUTPUT_DIR=/tmp/out python3 main.py`
+## How to hear it
 
-108 characters · sha256 `0801b0fab9299440c82cc3a78c7061ee77d644634c743f7280a49a3a951753ce`
+Set `OUTPUT_DIR` to a writable path and run `python3 main.py`.
+The alibi prints to the console and is written to `entry.txt`
+in that path. If `OUTPUT_DIR` is not set, the program looks at
+`MAKEFUN_OUTPUT_DIR`, then uses `/output`. It needs nothing
+beyond Python's standard library and repeats identically.
