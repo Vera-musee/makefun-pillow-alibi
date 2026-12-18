@@ -1,21 +1,37 @@
 #!/usr/bin/env python3
-"""Pillow alibi: one line entry."""
+"""The pillow testifies in its own defence, briefly."""
 import os
 from pathlib import Path
 
-LINE = 'I held your head exactly as hired, so blame the snooze button you pressed nine times like it owed you money.'
+ALIBI = "I held your head exactly as hired, so blame the snooze button you pressed nine times like it owed you money."
 LIMIT = 160
 
 
-def main() -> None:
-    assert 0 < len(LINE) <= LIMIT
-    assert "\n" not in LINE and LINE == LINE.strip()
-    assert LINE.endswith(".")
-    target = Path(os.environ.get("OUTPUT_DIR") or os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    target.mkdir(parents=True, exist_ok=True)
-    (target / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
-    print(LINE)
+def cross_examine(statement):
+    """Testimony rules: non-empty, capped, one line, full stop."""
+    if not statement.strip():
+        raise ValueError("no testimony given")
+    if len(statement) > LIMIT:
+        raise ValueError("testimony runs long")
+    if "\n" in statement or "\r" in statement:
+        raise ValueError("testimony must be a single line")
+    if not statement.endswith("."):
+        raise ValueError("testimony must end with a period")
+
+
+def courtroom():
+    """Where the transcript (entry.txt) gets filed."""
+    setting = os.environ.get("OUTPUT_DIR") or os.environ.get("MAKEFUN_OUTPUT_DIR")
+    return Path(setting or "/output")
+
+
+def testify():
+    cross_examine(ALIBI)
+    room = courtroom()
+    room.mkdir(parents=True, exist_ok=True)
+    (room / "entry.txt").write_text(ALIBI + "\n", encoding="utf-8")
+    print(ALIBI)
 
 
 if __name__ == "__main__":
-    main()
+    testify()
